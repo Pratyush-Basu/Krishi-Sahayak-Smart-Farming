@@ -4,18 +4,30 @@ services/mongodb_service.py — MongoDB persistence for prediction history.
 Uses a single MongoClient connected to local MongoDB Compass.
 If MongoDB is unavailable, errors are logged and predictions still succeed.
 """
-
+import os
 import logging
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
+from dotenv import load_dotenv
 
 from models.crop_prediction import build_crop_prediction
 from models.fertilizer_prediction import build_fertilizer_prediction
 from models.disease_prediction import build_disease_prediction
 
+load_dotenv()
+
 logger = logging.getLogger(__name__)
 
-client = MongoClient("mongodb://localhost:27017/", serverSelectionTimeoutMS=2000)
+MONGO_URI = os.getenv("MONGO_URI")
+
+if not MONGO_URI:
+    raise ValueError("MONGO_URI environment variable is missing")
+
+client = MongoClient(
+    MONGO_URI,
+    serverSelectionTimeoutMS=5000
+)
+
 db = client["krishi_sahayak"]
 
 

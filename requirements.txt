@@ -1,36 +1,42 @@
 # ============================================================
-# requirements.txt — Krishi-Sahayak Unified Dependencies
-# ============================================================
-# Install with:  pip install -r requirements.txt
+# Krishi-Sahayak - Final Requirements
+# Python: 3.12.x
 # ============================================================
 
-# ── Flask Core ───────────────────────────────────────────────
+# ---------------- Flask ----------------
 Flask==3.0.3
-python-dotenv==1.0.1
 Werkzeug==3.0.6
+python-dotenv==1.0.1
+Flask-Cors==4.0.2
 
-# ── Firebase Admin SDK (server-side token verification) ───────
+# ---------------- Firebase ----------------
 firebase-admin==6.5.0
 
-# ── ML / Data Science ────────────────────────────────────────
+# ---------------- Data Science ----------------
 numpy==1.26.4
-scikit-learn==1.5.2
 pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+
+# ---------------- Computer Vision ----------------
+opencv-python==4.10.0.84
 Pillow==10.4.0
 
-# TensorFlow for Disease Detection model (.keras format)
-# Use tensorflow-cpu if you don't have a GPU:
-tensorflow==2.16.2
+# ---------------- TensorFlow / Keras ----------------
+tensorflow==2.19.0
+keras==3.15.0
+tensorboard==2.19.0
 
-# ── AI / LLM APIs ────────────────────────────────────────────
-google-generativeai==0.8.4
+# ---------------- AI APIs ----------------
+google-generativeai==0.8.5
 groq==0.12.0
 
-# ── MongoDB ───────────────────────────────────────────────────
-pymongo==4.10.1
-
-# ── HTTP Requests ─────────────────────────────────────────────
+# ---------------- HTTP ----------------
 requests==2.32.3
 
-# ── Production Server ─────────────────────────────────────────
+# ---------------- Utilities ----------------
+protobuf==5.29.5
+h5py==3.13.0
+
+# ---------------- Production ----------------
 gunicorn==23.0.0
